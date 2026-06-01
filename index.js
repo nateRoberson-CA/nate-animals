@@ -3,7 +3,8 @@
 //Creates a dropdown menu of animals and displays information about the selected animal when the user selects an option from the dropdown menu.
 
 const select = document.createElement('select');
-const animals = ['Chicken', 'Cow', 'Pig', 'Duck', 'Horse', 'Wolf', 'Sheep', 'Goat', 'Dog', 'Cat'];
+select.style.fontSize = '23px';
+const animals = ['Select an animal...', 'Chicken', 'Cow', 'Pig', 'Duck', 'Horse', 'Wolf', 'Sheep', 'Goat', 'Dog', 'Cat'];
 
 
 animals.forEach(animal => {
@@ -13,11 +14,16 @@ animals.forEach(animal => {
   select.appendChild(option);
 });
 
-document.getElementById('container').appendChild(select);
+const animalFactsContainer = document.getElementById('container');
+animalFactsContainer.style.fontSize = '23px';
+animalFactsContainer.style.position = 'absolute';
+animalFactsContainer.style.top = '10%';
+animalFactsContainer.style.left = '10%';
+animalFactsContainer.style.right = '10%';
+animalFactsContainer.appendChild(select);
 
 const animalInfo = document.createElement('span');
-document.getElementById('container').appendChild(select);
-document.getElementById('container').appendChild(animalInfo);
+animalFactsContainer.appendChild(animalInfo);
 
 select.addEventListener('change', () => {
   const selectedAnimal = select.value;
@@ -50,9 +56,9 @@ switch (selectedAnimal) {
       animalInfo.textContent = '  Dogs are domesticated carnivorous mammals that are known for their loyalty and companionship to humans.';
       break;
     case 'cat':
-      animalInfo.textContent = 'Cats are small carnivorous mammals that are often kept as pets and are known for their agility and independence.';
+      animalInfo.textContent = '  Cats are small carnivorous mammals that are often kept as pets and are known for their agility and independence.';
       break;
     default:
-      animalInfo.textContent = 'Invalid selectiion';
+      animalInfo.textContent = '';
   }
 });
